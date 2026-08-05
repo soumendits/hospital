@@ -29,7 +29,6 @@ class HomeController extends Controller
 {
     public function index()
     {
-
         $data = Cache::remember('dashboard_data', 300, function () {
             $today = Carbon::now()->format('Y-m-d');
 
@@ -157,6 +156,134 @@ class HomeController extends Controller
 
         return view('dashboard')->with($data);
     }
+    // public function index()
+    // {
+    //     $data = Cache::remember('dashboard_data', 300, function () {
+    //         $today = Carbon::now()->format('Y-m-d');
+
+    //         // OPD Details
+    //         $opd_details = OpdRegister::select(
+    //             'opd_registers.doctor_id',
+    //             'u.name as doctor_name',
+    //             'u.salutation as salutation',
+    //             'u.empId as empid',
+    //             DB::raw('COUNT(opd_registers.id) as visit_count'),
+    //             DB::raw('SUM(CASE WHEN opd_registers.type = "old" THEN 1 ELSE 0 END) as old_count'),
+    //             DB::raw('SUM(CASE WHEN opd_registers.type = "new" THEN 1 ELSE 0 END) as new_count')
+    //         )
+    //             ->join('users as u', 'u.id', '=', 'opd_registers.doctor_id')
+    //             ->where('opd_registers.is_delete', 0)
+    //             ->whereDate('appointment_date', $today)
+    //             ->groupBy('u.name', 'u.salutation', 'u.empId', 'opd_registers.doctor_id')
+    //             ->orderByDesc(DB::raw('COUNT(opd_registers.id)'))
+    //             ->get();
+
+    //         // EMG Details
+    //         $emg_details = EmgRegister::select(
+    //             'emg_registers.doctor_id',
+    //             'u.name as doctor_name',
+    //             'u.salutation as salutation',
+    //             'u.empId as empid',
+    //             DB::raw('COUNT(emg_registers.id) as visit_count'),
+    //             DB::raw('SUM(CASE WHEN emg_registers.type = "old" THEN 1 ELSE 0 END) as old_count'),
+    //             DB::raw('SUM(CASE WHEN emg_registers.type = "new" THEN 1 ELSE 0 END) as new_count')
+    //         )
+    //             ->join('users as u', 'u.id', '=', 'emg_registers.doctor_id')
+    //             ->where('emg_registers.is_delete', 0)
+    //             ->whereDate('appointment_date', $today)
+    //             ->groupBy('u.name', 'u.salutation', 'u.empId', 'emg_registers.doctor_id')
+    //             ->orderByDesc(DB::raw('COUNT(emg_registers.id)'))
+    //             ->get();
+
+    //         // IPD Details
+    //         $ipd_details = IpdRegister::select(
+    //             'ipd_registers.doctor_id',
+    //             'u.name as doctor_name',
+    //             'u.salutation as salutation',
+    //             'u.empId as empid',
+    //             DB::raw('COUNT(ipd_registers.id) as visit_count'),
+    //             DB::raw('SUM(CASE WHEN ipd_registers.type = "old" THEN 1 ELSE 0 END) as old_count'),
+    //             DB::raw('SUM(CASE WHEN ipd_registers.type = "new" THEN 1 ELSE 0 END) as new_count')
+    //         )
+    //             ->join('users as u', 'u.id', '=', 'ipd_registers.doctor_id')
+    //             ->where('ipd_registers.is_delete', 0)
+    //             ->where('ipd_registers.admission_type', 'IPD')
+    //             ->whereDate('admission_date', $today)
+    //             ->groupBy('u.name', 'u.salutation', 'u.empId', 'ipd_registers.doctor_id')
+    //             ->orderByDesc(DB::raw('COUNT(ipd_registers.id)'))
+    //             ->get();
+
+    //         // Daycare Details
+    //         $daycare_details = IpdRegister::select(
+    //             'ipd_registers.doctor_id',
+    //             'u.name as doctor_name',
+    //             'u.salutation as salutation',
+    //             'u.empId as empid',
+    //             DB::raw('COUNT(ipd_registers.id) as visit_count'),
+    //             DB::raw('SUM(CASE WHEN ipd_registers.type = "old" THEN 1 ELSE 0 END) as old_count'),
+    //             DB::raw('SUM(CASE WHEN ipd_registers.type = "new" THEN 1 ELSE 0 END) as new_count')
+    //         )
+    //             ->join('users as u', 'u.id', '=', 'ipd_registers.doctor_id')
+    //             ->where('ipd_registers.is_delete', 0)
+    //             ->where('ipd_registers.admission_type', 'DAYCARE')
+    //             ->whereDate('admission_date', $today)
+    //             ->groupBy('u.name', 'u.salutation', 'u.empId', 'ipd_registers.doctor_id')
+    //             ->orderByDesc(DB::raw('COUNT(ipd_registers.id)'))
+    //             ->get();
+
+    //         // All Doctors and Active Doctor Calculation
+    //         $all_doctor = User::where('user_type', 'doctor')->get();
+    //         $active_doctor = [];
+    //         $datar = [];
+
+    //         foreach ($all_doctor as $value) {
+    //             $minMaxTimes = DB::table('time_schedules')
+    //                 ->where('date', $today)
+    //                 ->where('doctor_id', $value->id)
+    //                 ->select(DB::raw('MIN(from_time) as min_from_time'), DB::raw('MAX(to_time) as max_to_time'))
+    //                 ->first();
+
+    //             if (!empty($minMaxTimes->min_from_time != null)) {
+    //                 $in_out = DB::table('patient_doctor_statuses')
+    //                     ->where('doctor_id', $value->id)
+    //                     ->where('date', $today)
+    //                     ->latest()
+    //                     ->first();
+
+    //                 $s = '';
+    //                 $color = '#dbdbdb';
+    //                 if (@$in_out->status == '1') {
+    //                     $s = 'In';
+    //                     $color = '#b9d8ff';
+    //                 } elseif (@$in_out->status == '0') {
+    //                     $s = 'Out';
+    //                     $color = '#94e6ff';
+    //                 } elseif (@$in_out->status == '2') {
+    //                     $s = 'Unavailable';
+    //                     $color = '#ffb9b2';
+    //                 } else {
+    //                     $s = '';
+    //                     $color = '#dbdbdb';
+    //                 }
+
+    //                 $datar[] = [
+    //                     'doctor_id' => $value->id,
+    //                     'name' => $value->name,
+    //                     'details' => $value->specialization . ' // ' . $value->qualification,
+    //                     'avilable_time1' => $minMaxTimes->min_from_time,
+    //                     'avilable_time' => $minMaxTimes->min_from_time != '' ? date('h:i A', strtotime($minMaxTimes->min_from_time)) . ' -- ' . date('h:i A', strtotime($minMaxTimes->max_to_time)) : '',
+    //                     'in_out_status' => $s,
+    //                     'in_out_details' => $in_out,
+    //                     'color' => $color,
+    //                 ];
+    //                 $active_doctor = collect($datar)->sortBy('avilable_time1')->values()->all();
+    //             }
+    //         }
+
+    //         return compact('opd_details', 'emg_details', 'ipd_details', 'daycare_details', 'active_doctor');
+    //     });
+    //     return view('dashboard')->with($data);
+    // }
     public function doctor_out($id)
     {
         $doctor = User::findOrFail(ed($id, false));
@@ -406,6 +533,143 @@ class HomeController extends Controller
 
         return response()->json($data);
     }
+    // public function dashboard_data()
+    // {
+    //     $opd['total_patient'] = OpdRegister::where('is_delete', 0)
+    //         ->whereDate('appointment_date', Carbon::now()->format('Y-m-d'))
+    //         ->count();
+    //     $opd['new_patient'] = OpdRegister::where('is_delete', 0)
+    //         ->where('type', 'new')
+    //         ->whereDate('appointment_date', Carbon::now()->format('Y-m-d'))
+    //         ->count();
+    //     $opd['old_patient'] = OpdRegister::where('is_delete', 0)
+    //         ->where('type', 'old')
+    //         ->whereDate('appointment_date', Carbon::now()->format('Y-m-d'))
+    //         ->count();
+
+    //     $emergency['total_patient'] = EmgRegister::where('is_delete', 0)
+    //         ->whereDate('appointment_date', Carbon::now()->format('Y-m-d'))
+    //         ->count();
+    //     $emergency['new_patient'] = EmgRegister::where('is_delete', 0)
+    //         ->where('type', 'new')
+    //         ->whereDate('appointment_date', Carbon::now()->format('Y-m-d'))
+    //         ->count();
+    //     $emergency['old_patient'] = EmgRegister::where('is_delete', 0)
+    //         ->where('type', 'old')
+    //         ->whereDate('appointment_date', Carbon::now()->format('Y-m-d'))
+    //         ->count();
+
+    //     $ipd['total_patient'] = IpdRegister::where('is_delete', 0)
+    //         ->where('admission_type', 'IPD')
+    //         ->where('discharge_status', '0')
+    //         // ->whereDate('admission_date', Carbon::now()->format('Y-m-d'))
+    //         ->count();
+    //     $ipd['new_patient'] = IpdRegister::where('is_delete', 0)
+    //         ->where('admission_type', 'IPD')
+    //         ->where('type', 'new')
+    //         ->where('discharge_status', '0')
+    //         ->count();
+    //     $ipd['old_patient'] = IpdRegister::where('is_delete', 0)
+    //         ->where('admission_type', 'IPD')
+    //         ->where('type', 'old')
+    //         ->where('discharge_status', '0')
+    //         ->count();
+
+    //     $daycare['total_patient'] = IpdRegister::where('is_delete', 0)
+    //         ->where('admission_type', 'DAYCARE')
+    //         ->whereDate('admission_date', Carbon::now()->format('Y-m-d'))
+    //         ->count();
+    //     $daycare['new_patient'] = IpdRegister::where('is_delete', 0)
+    //         ->where('admission_type', 'DAYCARE')
+    //         ->where('type', 'new')
+    //         ->whereDate('admission_date', Carbon::now()->format('Y-m-d'))
+    //         ->count();
+    //     $daycare['old_patient'] = IpdRegister::where('is_delete', 0)
+    //         ->where('admission_type', 'DAYCARE')
+    //         ->where('type', 'old')
+    //         ->whereDate('admission_date', Carbon::now()->format('Y-m-d'))
+    //         ->count();
+
+    //     $investigation['total_patient'] = InvestigationRegister::where('is_delete', 0)
+    //         ->whereDate('appointment_date', Carbon::now()->format('Y-m-d'))
+    //         ->count();
+    //     $investigation['new_patient'] = InvestigationRegister::where('is_delete', 0)
+    //         ->where('type', 'new')
+    //         ->whereDate('appointment_date', Carbon::now()->format('Y-m-d'))
+    //         ->count();
+    //     $investigation['old_patient'] = InvestigationRegister::where('is_delete', 0)
+    //         ->where('type', 'old')
+    //         ->whereDate('appointment_date', Carbon::now()->format('Y-m-d'))
+    //         ->count();
+
+    //     $dialysis['total_patient'] = DialysisRegister::where('is_delete', 0)
+    //         ->whereDate('admission_date', Carbon::now()->format('Y-m-d'))
+    //         ->count();
+    //     $dialysis['new_patient'] = DialysisRegister::where('is_delete', 0)
+    //         ->where('type', 'new')
+    //         ->whereDate('admission_date', Carbon::now()->format('Y-m-d'))
+    //         ->count();
+    //     $dialysis['old_patient'] = DialysisRegister::where('is_delete', 0)
+    //         ->where('type', 'old')
+    //         ->whereDate('admission_date', Carbon::now()->format('Y-m-d'))
+    //         ->count();
+
+    //     if (Auth::user()->role_id > 5) {
+    //         $opd['income'] = Payment::where('section', 'OPD')
+    //             ->whereDate('payment_date', Carbon::now()->format('Y-m-d'))
+    //             ->where('payment_recived_by', Auth::user()->id)
+    //             ->sum('payment_amount');
+    //         $emergency['income'] = Payment::where('section', 'EMG')
+    //             ->whereDate('payment_date', Carbon::now()->format('Y-m-d'))
+    //             ->where('payment_recived_by', Auth::user()->id)
+    //             ->sum('payment_amount');
+    //         $ipd['income'] = Payment::where('section', 'IPD')
+    //             ->whereDate('payment_date', Carbon::now()->format('Y-m-d'))
+    //             ->where('payment_recived_by', Auth::user()->id)
+    //             ->sum('payment_amount');
+    //         $daycare['income'] = Payment::where('section', 'DAYCARE')
+    //             ->whereDate('payment_date', Carbon::now()->format('Y-m-d'))
+    //             ->where('payment_recived_by', Auth::user()->id)
+    //             ->sum('payment_amount');
+    //         $investigation['income'] = Payment::where('section', 'INVESTIGATION')
+    //             ->whereDate('payment_date', Carbon::now()->format('Y-m-d'))
+    //             ->where('payment_recived_by', Auth::user()->id)
+    //             ->sum('payment_amount');
+    //         $dialysis['income'] = Payment::where('section', 'DIALYSIS')
+    //             ->whereDate('payment_date', Carbon::now()->format('Y-m-d'))
+    //             ->where('payment_recived_by', Auth::user()->id)
+    //             ->sum('payment_amount');
+    //     } else {
+    //         $opd['income'] = Payment::where('section', 'OPD')
+    //             ->whereDate('payment_date', Carbon::now()->format('Y-m-d'))
+    //             ->sum('payment_amount');
+    //         $emergency['income'] = Payment::where('section', 'EMG')
+    //             ->whereDate('payment_date', Carbon::now()->format('Y-m-d'))
+    //             ->sum('payment_amount');
+    //         $ipd['income'] = Payment::where('section', 'IPD')
+    //             ->whereDate('payment_date', Carbon::now()->format('Y-m-d'))
+    //             ->sum('payment_amount');
+    //         $daycare['income'] = Payment::where('section', 'DAYCARE')
+    //             ->whereDate('payment_date', Carbon::now()->format('Y-m-d'))
+    //             ->sum('payment_amount');
+    //         $investigation['income'] = Payment::where('section', 'INVESTIGATION')
+    //             ->whereDate('payment_date', Carbon::now()->format('Y-m-d'))
+    //             ->sum('payment_amount');
+    //         $dialysis['income'] = Payment::where('section', 'DIALYSIS')
+    //             ->whereDate('payment_date', Carbon::now()->format('Y-m-d'))
+    //             ->sum('payment_amount');
+    //     }
+
+    //     $enquiry = OpdEnquiry::where('is_delete', 0)
+    //         ->whereDate('appointment_date', Carbon::now()->format('Y-m-d'))
+    //         ->count();
+    //     $nursery = Childcare::where('is_delete', 0)
+    //         ->whereDate('date_of_birth', Carbon::now()->format('Y-m-d'))
+    //         ->count();
+
+    //     $data = compact('opd', 'emergency', 'ipd', 'daycare', 'investigation', 'dialysis', 'enquiry', 'nursery');
+    //     return response()->json($data);
+    // }
     public function vendor_dashboard()
     {
         $requisition = StRequisition::where('is_delete', 0)->orderBy('id', 'DESC')->get();
