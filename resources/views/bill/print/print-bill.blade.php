@@ -11,10 +11,10 @@
         @page {
             size: A4 portrait;
             margin: 10mm;
-            / change the margins as you want them to be. /
         }
 
         @media print {
+
             html,
             body {
                 width: 100%;
@@ -24,6 +24,7 @@
                 overflow: visible !important;
                 font-family: 'verdana';
             }
+
             #printButton {
                 display: none;
             }
@@ -133,7 +134,7 @@
             </tr>
         </table>
 
-        @if (($bill->section == 'IPD') || ($bill->section == 'DAYCARE'))
+        @if ($bill->section == 'IPD' || $bill->section == 'DAYCARE')
 
             <table style="width: 97%; border-collapse: collapse;margin-top: 1%;margin: 10px 0px 0px 13px;">
                 <tbody>
@@ -168,7 +169,8 @@
                                     </tr>
                                     <tr>
                                         <td>
-                                            <b>Address :</b> {{ @$patient_details->address }},{{ @$patient_details->district_name }},{{ @$patient_details->state_name }}{{ @$patient_details->pin_code }}
+                                            <b>Address :</b>
+                                            {{ @$patient_details->address }},{{ @$patient_details->district_name }},{{ @$patient_details->state_name }}{{ @$patient_details->pin_code }}
                                         </td>
                                     </tr>
                                     <tr>
@@ -196,20 +198,23 @@
                                     </tr>
                                     <tr>
                                         <td>
-                                            <b>Under Doct:</b> {{ @$doctor_info->salutation }} {{ @$doctor_info->name }}
+                                            <b>Under Doct:</b> {{ @$doctor_info->salutation }}
+                                            {{ @$doctor_info->name }}
                                         </td>
                                     </tr>
                                     <tr>
                                         <td>
-                                            <b>Admn. Date &amp; Time:</b> {{ dateFor(@$section_info->admission_date, true) }}
+                                            <b>Admn. Date &amp; Time:</b>
+                                            {{ dateFor(@$section_info->admission_date, true) }}
                                         </td>
                                     </tr>
-                                    @if( @$section_info->discharge_status == '1')
-                                    <tr>
-                                        <td>
-                                            <b>Discharge Date &amp; Time:</b> {{ dateFor(@$section_info->discharge_at, true) }}
-                                        </td>
-                                    </tr>
+                                    @if (@$section_info->discharge_status == '1')
+                                        <tr>
+                                            <td>
+                                                <b>Discharge Date &amp; Time:</b>
+                                                {{ dateFor(@$section_info->discharge_at, true) }}
+                                            </td>
+                                        </tr>
                                     @endif
                                     <tr>
                                         <td>
@@ -232,9 +237,7 @@
                     </tr>
                 </tbody>
             </table>
-
         @else
-
             <!-- =============================first header================= -->
             <table cellspacing="0" border="1" width="97%"
                 style="text-align:center;margin: 0 11px;margin-top: 30px;margin-right: 17px;">
@@ -246,7 +249,7 @@
                     </th>
                     <td
                         style="padding:0px 0px 0px 0px;font-size: 15px;font-weight: 800;width: 20%;border-left: none;border-bottom: none;">
-                        {{ $section == 'op' ? "OPTICAL" : strtoupper($section) }}<br>
+                        {{ $section == 'op' ? 'OPTICAL' : strtoupper($section) }}<br>
 
                     </td>
                     <th style="padding:0px 0px 0px 5px;text-align:left;font-size: 13px;font-weight: 800;width: 10%;border-left: 1px solid #000;border-right: none;border-bottom: none;width: 200px;"
@@ -343,13 +346,16 @@
                                 colspan="7">{{ $cat }} </td>
                         </tr>
                         <tr style="font-weight: bold; background-color: #eaecec;font-size:12px;border: 1px solid #000">
-                            <td style="text-align:left;width:25px;border-bottom:1px solid #000 !important;padding:5px;">#</td>
+                            <td style="text-align:left;width:25px;border-bottom:1px solid #000 !important;padding:5px;">
+                                #</td>
                             <td style="text-align:left;border-bottom:1px solid #000 !important;padding:5px;">Date</td>
-                            <td style="text-align:left;border-bottom:1px solid #000 !important;padding:5px;">Particulars</td>
+                            <td style="text-align:left;border-bottom:1px solid #000 !important;padding:5px;">Particulars
+                            </td>
                             <td style="text-align:right;border-bottom:1px solid #000 !important;padding:5px;">Qty</td>
                             <td style="text-align:right;border-bottom:1px solid #000 !important;padding:5px;">Rate</td>
                             <td style="text-align:right;border-bottom:1px solid #000 !important;padding:5px;">Dis.</td>
-                            <td style="text-align:right;border-bottom:1px solid #000 !important;padding:5px;">Amount</td>
+                            <td style="text-align:right;border-bottom:1px solid #000 !important;padding:5px;">Amount
+                            </td>
                         </tr>
                     </thead>
                     <tbody style="border: 1px solid #000">
@@ -386,7 +392,8 @@
             @endforeach
 
             @if (count($payment_details) > 0)
-                <table class="AccGrid" id="grvRPDetails" style="width:97%;border:1px solid black;margin-top: 1%;margin: 10px 0px 0px 13px;">
+                <table class="AccGrid" id="grvRPDetails"
+                    style="width:97%;border:1px solid black;margin-top: 1%;margin: 10px 0px 0px 13px;">
                     <tbody>
                         <tr>
                             <td style="width: 97%; vertical-align:top; background-color: #d2d2d2;padding:5px;border-bottom:1px solid black"
@@ -413,7 +420,8 @@
                     </tbody>
                     <tfoot>
                         <tr>
-                            <td style="text-align:right;font-size: 12px;font-weight:bold;" colspan="4">TOTAL PAID AMOUNT :</td>
+                            <td style="text-align:right;font-size: 12px;font-weight:bold;" colspan="4">TOTAL PAID
+                                AMOUNT :</td>
                             <td style="text-align:right">{{ $bill->total_payment }} </td>
                         </tr>
                     </tfoot>
@@ -503,7 +511,8 @@
                                     @if ($bill->refund_amount > 0)
                                         <tr style="color: #067206">
                                             <td align="left"
-                                                style="width: 60%; font-size: 12px; font-weight: bold !important;"> REFUND
+                                                style="width: 60%; font-size: 12px; font-weight: bold !important;">
+                                                REFUND
                                                 AMOUNT : </td>
                                             <td nowrap="nowrap"
                                                 style="width: 40%; font-weight: bold; text-align: right; font-size: 12px; border-bottom: 1px solid #000 !important;">
@@ -528,7 +537,6 @@
                     </tr>
                 </tbody>
             </table>
-
         @else
             <table style="width: 97%; border-collapse: collapse;margin-top: 1%;margin: 10px 0px 0px 13px; ">
 
@@ -610,7 +618,8 @@
                                 @if (@$doctor_info->name == 'DEB SANKAR GUIN')
                                     Rs: {{ @$doctor_info->commission_amount }} for
                                     {{ @$doctor_info->salutation }} {{ @$doctor_info->name }} and
-                                    Rs: {{ ((float)$doctor_info->doctor_fees ?? 0) - ((float)$doctor_info->commission_amount ?? 0) }}
+                                    Rs:
+                                    {{ ((float) $doctor_info->doctor_fees ?? 0) - ((float) $doctor_info->commission_amount ?? 0) }}
                                     as hospital charge
                                 @else
                                     OPD Fees Collected by {{ hospital('title') }} Hospital on behalf of
@@ -674,7 +683,8 @@
 
         <span style="padding:20px 5px 10px 5px;line-height: 20px;font-weight:500;font-size:11px;float: left;">PREPARED
             BY: {{ strtoupper($bill->created_name) }}</span>
-	<span style="padding:20px 5px 10px 5px;line-height: 20px;font-weight:500;font-size:11px;float: right;">Date: {{ date('d-m-Y h:i a') }}</span>
+        <span style="padding:20px 5px 10px 5px;line-height: 20px;font-weight:500;font-size:11px;float: right;">Date:
+            {{ date('d-m-Y h:i a') }}</span>
         <!-- =================================================================================================== -->
     </div>
 </body>
@@ -691,6 +701,7 @@
     });
 
     window.print();
+
     function printpage() {
         window.print();
     }

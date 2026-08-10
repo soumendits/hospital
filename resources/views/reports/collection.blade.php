@@ -3,6 +3,37 @@
     <title>{{ $title }}</title>
 @endpush
 @push('css')
+    <style>
+        .section-heading {
+            font-size: 15px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: #37474f;
+            margin-bottom: 1rem;
+        }
+
+        .graph-card {
+            height: 100%;
+            border: none !important;
+            box-shadow: none !important;
+            background-color: transparent !important;
+        }
+
+        .graph-card-title {
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: #607d8b;
+            padding: 0 0 6px;
+            margin-bottom: 0;
+        }
+
+        .graph-card-body {
+            padding: 10px 0;
+        }
+    </style>
 @endpush
 @section('main-content')
     <div class="row">
@@ -15,8 +46,8 @@
                     <form method="POST" action="{{ $action }}">
                         @csrf
                         <div class="whitebackground">
-                            <div class="row ">
-                                <div class="col-sm-2">
+                            <div class="row align-items-end">
+                                <div class="col-12 col-sm-6 col-md-3 col-lg-2">
                                     <div class="form-group">
                                         <input type="text" class="form-control datePickr"
                                             value="{{ @$request_data['from_date'] }}" id="fromDate" name="from_date"
@@ -26,7 +57,7 @@
                                         @enderror
                                     </div>
                                 </div>
-                                <div class="col-sm-2">
+                                <div class="col-12 col-sm-6 col-md-3 col-lg-2">
                                     <div class="form-group">
                                         <input type="text" class="form-control datePickr"
                                             value="{{ @$request_data['to_date'] }}" id="toDate" name="to_date"
@@ -36,20 +67,21 @@
                                         @enderror
                                     </div>
                                 </div>
-                                <div class="col-sm-2">
-                                    <div class="form-group d-flex">
-                                        <button type="submit" class="btn btn-primary px-3 mr-2"><i
+                                <div class="col-12 col-md-6 col-lg-8">
+                                    <div class="form-group d-flex flex-wrap">
+                                        <button type="submit" class="btn btn-primary px-3 mr-2 mb-2"><i
                                                 class="fas fa-search"></i> Search</button>
-                                        <a href="{{ $action }}" class="btn btn-warning px-3 mr-2"><i
+                                        <a href="{{ $action }}" class="btn btn-warning px-3 mr-2 mb-2"><i
                                                 class="fas fa-history"></i> Reset</a>
-                                        <button type="button" onclick="window.print()" class="btn btn-info px-3"><i
-                                                class="fas fa-print"></i> Print</button>
+                                        <button type="button" onclick="window.print()"
+                                            class="btn btn-info px-3 mr-2 mb-2"><i class="fas fa-print"></i>
+                                            Print</button>
                                         @if (!empty($request_data['from_date']) && !empty($request_data['to_date']))
                                             <a href="{{ route('reports.collection.export', ['format' => 'excel', 'from_date' => $request_data['from_date'], 'to_date' => $request_data['to_date']]) }}"
-                                                class="btn btn-success px-3 mr-2" target="_blank" rel="noopener"><i
+                                                class="btn btn-success px-3 mr-2 mb-2" target="_blank" rel="noopener"><i
                                                     class="fas fa-file-excel"></i> Excel</a>
                                             <a href="{{ route('reports.collection.export', ['format' => 'pdf', 'from_date' => $request_data['from_date'], 'to_date' => $request_data['to_date']]) }}"
-                                                class="btn btn-danger px-3" target="_blank" rel="noopener"><i
+                                                class="btn btn-danger px-3 mb-2" target="_blank" rel="noopener"><i
                                                     class="fas fa-file-pdf"></i> PDF</a>
                                         @endif
                                     </div>
@@ -177,72 +209,78 @@
                     array_sum($daycarePie) > 0 ||
                     array_sum($dialysisPie) > 0 ||
                     array_sum($investigationPie) > 0)
-                <div class="row ">
-                    <div class="col-5">
-                        @if (array_sum($sectionTotals) > 0)
-                            <div class="card-body">
-                                <div class="">
-                                    <div id="sectionBarChart" style="min-height: 350px;"></div>
+                <div class="whitebackground mt-4">
+                    <div class="card-body">
+                        <h5 class="section-heading">Collection Overview</h5>
+                        <div class="row">
+                            <div class="col-12 col-lg-5">
+                                @if (array_sum($sectionTotals) > 0)
+                                    <div class="graph-card">
+                                        <div class="graph-card-title">Section-wise Collection</div>
+                                        <div class="graph-card-body">
+                                            <div id="sectionBarChart" style="min-height: 350px;"></div>
+                                        </div>
+                                    </div>
+                                @endif
+                            </div>
+                            <div class="col-12 col-lg-7">
+                                <div class="row">
+                                    @if (array_sum($opdPie) > 0)
+                                        <div class="col-6 col-md-4">
+                                            <div class="graph-card">
+                                                <div class="graph-card-body">
+                                                    <div id="opdPieChart" style="min-height: 200px;"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    @endif
+                                    @if (array_sum($emgPie) > 0)
+                                        <div class="col-6 col-md-4">
+                                            <div class="graph-card">
+                                                <div class="graph-card-body">
+                                                    <div id="emgPieChart" style="min-height: 200px;"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    @endif
+                                    @if (array_sum($ipdPie) > 0)
+                                        <div class="col-6 col-md-4">
+                                            <div class="graph-card">
+                                                <div class="graph-card-body">
+                                                    <div id="ipdPieChart" style="min-height: 200px;"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    @endif
+                                    @if (array_sum($daycarePie) > 0)
+                                        <div class="col-6 col-md-4">
+                                            <div class="graph-card">
+                                                <div class="graph-card-body">
+                                                    <div id="daycarePieChart" style="min-height: 200px;"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    @endif
+                                    @if (array_sum($dialysisPie) > 0)
+                                        <div class="col-6 col-md-4">
+                                            <div class="graph-card">
+                                                <div class="graph-card-body">
+                                                    <div id="dialysisPieChart" style="min-height: 200px;"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    @endif
+                                    @if (array_sum($investigationPie) > 0)
+                                        <div class="col-6 col-md-4">
+                                            <div class="graph-card">
+                                                <div class="graph-card-body">
+                                                    <div id="investigationPieChart" style="min-height: 200px;"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    @endif
                                 </div>
                             </div>
-                        @endif
-                    </div>
-                    <div class="col-7">
-                        <div class="row">
-                            @if (array_sum($opdPie) > 0)
-                                <div class="col-md-4 " style="margin-top: -13px;">
-                                    <div class="card-body">
-                                        <div class="">
-                                            <div id="opdPieChart" style="min-height: 200px;"></div>
-                                        </div>
-                                    </div>
-                                </div>
-                            @endif
-                            @if (array_sum($emgPie) > 0)
-                                <div class="col-md-4 " style="margin-top: -13px;">
-                                    <div class="card-body">
-                                        <div class="">
-                                            <div id="emgPieChart" style="min-height: 200px;"></div>
-                                        </div>
-                                    </div>
-                                </div>
-                            @endif
-                            @if (array_sum($ipdPie) > 0)
-                                <div class="col-md-4 " style="margin-top: -13px;">
-                                    <div class="card-body">
-                                        <div class="">
-                                            <div id="ipdPieChart" style="min-height: 200px;"></div>
-                                        </div>
-                                    </div>
-                                </div>
-                            @endif
-                            @if (array_sum($daycarePie) > 0)
-                                <div class="col-md-4 " style="margin-top: -13px;">
-                                    <div class="card-body">
-                                        <div class="">
-                                            <div id="daycarePieChart" style="min-height: 200px;"></div>
-                                        </div>
-                                    </div>
-                                </div>
-                            @endif
-                            @if (array_sum($dialysisPie) > 0)
-                                <div class="col-md-4 " style="margin-top: -13px;">
-                                    <div class="card-body">
-                                        <div class="">
-                                            <div id="dialysisPieChart" style="min-height: 200px;"></div>
-                                        </div>
-                                    </div>
-                                </div>
-                            @endif
-                            @if (array_sum($investigationPie) > 0)
-                                <div class="col-md-4 " style="margin-top: -13px;">
-                                    <div class="card-body">
-                                        <div class="">
-                                            <div id="investigationPieChart" style="min-height: 200px;"></div>
-                                        </div>
-                                    </div>
-                                </div>
-                            @endif
                         </div>
                     </div>
                 </div>
