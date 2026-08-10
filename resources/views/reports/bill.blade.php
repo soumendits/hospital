@@ -3,22 +3,144 @@
     <title>Bill List</title>
 @endpush
 @push('css')
+    <style>
+        .report-wrapper {
+            padding: 20px;
+            background: #f4f6f9;
+        }
+
+        /* ---------- Filter bar ---------- */
+        .filter-card {
+            background: #ffffff;
+            border-bottom: 1px solid #eef0f3;
+            padding: 18px 20px;
+        }
+
+        .filter-card .form-label {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: #6b7280;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .filter-card .form-control {
+            border-radius: 8px;
+            border: 1px solid #dfe3e8;
+        }
+
+        .filter-card .form-control:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+        }
+
+        .filter-actions {
+            display: flex;
+            align-items: flex-end;
+            gap: 8px;
+            height: 100%;
+            flex-wrap: wrap;
+        }
+
+        .filter-actions .btn {
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 13.5px;
+            height: 38px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* ---------- Chart area ---------- */
+        .chart-card {
+            padding: 4px 16px 20px;
+        }
+
+        /* ---------- Table card ---------- */
+        .table-card {
+            background: #fff;
+            border-radius: 14px;
+            box-shadow: 0 3px 14px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            padding: 4px 16px 16px;
+        }
+
+        table.dataTable thead th {
+            background-color: #33556f !important;
+            color: #fff !important;
+            font-size: 12.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            border-color: #d9d9d9 !important;
+            vertical-align: middle;
+        }
+
+        table.dataTable tbody td {
+            font-size: 13.5px;
+            color: #374151;
+            vertical-align: middle;
+        }
+
+        table.dataTable tbody tr:hover td {
+            filter: brightness(0.98);
+        }
+
+        .dataTables_wrapper .dataTables_length select,
+        .dataTables_wrapper .dataTables_filter input {
+            border-radius: 8px;
+            border: 1px solid #dfe3e8;
+        }
+
+        .dataTables_wrapper .dataTables_filter input:focus,
+        .dataTables_wrapper .dataTables_length select:focus {
+            border-color: #2563eb;
+            outline: none;
+        }
+
+        .dataTables_wrapper .dataTables_paginate .paginate_button.current {
+            background: #2563eb !important;
+            border-color: #2563eb !important;
+            color: #fff !important;
+            border-radius: 6px;
+        }
+
+        .dataTables_wrapper .dataTables_paginate .paginate_button {
+            border-radius: 6px;
+        }
+
+        @media print {
+            .filter-card, .filter-actions, .card-header {
+                display: none !important;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .report-wrapper {
+                padding: 10px;
+            }
+        }
+    </style>
 @endpush
 @section('main-content')
     <div class="row">
         <div class="col-lg-12 col-xl-12 col-md-12 col-sm-12">
             <div class="card">
                 <div class="card-header card_hearder_mimi">
-                    <h4 class="card-title card_hearder_mimi_text">BILL LIST</h4>
+                    <h4 class="card-title card_hearder_mimi_text"><i class="fas fa-file-invoice-dollar mr-2"></i>Bill List</h4>
                 </div>
-                <div class="">
-                    <div class="">
+                <div class="card-body p-0">
+                    <div class="col-md-12 border-right">
                         <form method="POST" id="filterForm">
                             @csrf
-                            <div class="whitebackground">
-                                <div class="row">
+                            <div class="filter-card">
+                                <div class="row align-items-end">
                                     <div class="col-sm-3">
-                                        <div class="form-group" style="margin-top: 3px;">
+                                        <div class="form-group mb-0">
+                                            <label class="form-label"><i class="fas fa-search mr-1"></i>Search Field</label>
                                             <select class="form-control" name="field_name" id="fieldName"
                                                 onchange="changeField()">
                                                 <option value="">SELECT FIELD</option>
@@ -31,13 +153,15 @@
                                         </div>
                                     </div>
                                     <div class="col-sm-2" id="textInput">
-                                        <div class="form-group">
+                                        <div class="form-group mb-0">
+                                            <label class="form-label">Value</label>
                                             <input type="text" value="" class="form-control" id="fieldValue"
                                                 name="field_value" placeholder="Field Value">
                                         </div>
                                     </div>
                                     <div class="col-sm-2 d-none" id="selcetInput">
-                                        <div class="form-group">
+                                        <div class="form-group mb-0">
+                                            <label class="form-label">Section</label>
                                             <select class="form-control" name="select_value" id="selectValue">
                                                 <option value="OPD">OPD</option>
                                                 <option value="EMG">EMG</option>
@@ -49,29 +173,33 @@
                                         </div>
                                     </div>
                                     <div class="col-sm-2">
-                                        <div class="form-group">
+                                        <div class="form-group mb-0">
+                                            <label class="form-label"><i class="fas fa-calendar-alt mr-1"></i>From Date</label>
                                             <input type="text" value="" class="form-control datePickr"
                                                 id="fromDate" name="from_date" placeholder="Choose From Date">
                                         </div>
                                     </div>
                                     <div class="col-sm-2">
-                                        <div class="form-group">
+                                        <div class="form-group mb-0">
+                                            <label class="form-label"><i class="fas fa-calendar-alt mr-1"></i>To Date</label>
                                             <input type="text" value="" class="form-control datePickr"
                                                 id="toDate" name="to_date" placeholder="Choose To Date">
                                         </div>
                                     </div>
-                                    <div class="col-sm-3">
-                                        <div class="form-group d-flex flex-wrap">
-                                            <button type="submit" class="btn btn-primary px-3 mr-2"><i
+                                </div>
+                                <div class="row mt-2">
+                                    <div class="col-12">
+                                        <div class="filter-actions">
+                                            <button type="submit" class="btn btn-primary px-3"><i
                                                     class="fas fa-filter"></i> Filter</button>
-                                            <button type="button" class="btn btn-success px-3 mr-2" id="todayBtn"><i
+                                            <button type="button" class="btn btn-success px-3" id="todayBtn"><i
                                                     class="fas fa-calendar-week"></i> Today</button>
-                                            <button type="button" class="btn btn-warning px-3 mr-2" id="resetBtn"> <i
+                                            <button type="button" class="btn btn-warning px-3" id="resetBtn"> <i
                                                     class="fas fa-history"></i> Reset</button>
                                             <a href="{{ route('reports.bill.export', ['format' => 'pdf']) }}"
                                                 id="billPdfExport"
                                                 data-base-url="{{ route('reports.bill.export', ['format' => 'pdf']) }}"
-                                                class="btn btn-danger px-3 mr-2"><i class="fas fa-file-pdf"></i> PDF</a>
+                                                class="btn btn-danger px-3"><i class="fas fa-file-pdf"></i> PDF</a>
                                             <a href="{{ route('reports.bill.export', ['format' => 'excel']) }}"
                                                 id="billExcelExport"
                                                 data-base-url="{{ route('reports.bill.export', ['format' => 'excel']) }}"
@@ -82,23 +210,19 @@
                             </div>
                         </form>
                     </div>
+                </div>
+                <!-- END GRAPHS SECTION -->
+                <div class="report-wrapper">
                     {{-- SECTION BAR CHART --}}
-                    <div class="row mb-4 justify-content-between" id="sectionBarGraphContainer" style="display:none;">
-                        <div class="col-3"></div>
-                        <div class="col-6">
-
-
-                            <!-- Chart container is hidden by default, shown after AJAX -->
-                            <div>
+                    <div class="row justify-content-between" id="sectionBarGraphContainer" style="display:none;">
+                        <div class="col-12">
+                            <div class="chart-card">
                                 <div id="sectionBarGraph" style="height: 390px;"></div>
                             </div>
-
-
                         </div>
-                        <div class="col-3"></div>
                     </div>
                     {{-- END SECTION BAR CHART --}}
-                    <div class="whitebackground">
+                    <div class="table-card">
                         <div class="table-responsive" id="table-responsive">
                             <table class="table table-bordered text-nowrap data-table">
                                 <thead></thead>

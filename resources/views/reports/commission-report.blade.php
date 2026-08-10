@@ -3,6 +3,206 @@
     <title>{{ $title }}</title>
 @endpush
 @push('css')
+    <style>
+        .report-wrapper {
+            padding: 20px;
+            background: #f4f6f9;
+        }
+
+        /* ---------- Filter bar ---------- */
+        .filter-card {
+            background: #ffffff;
+            border-bottom: 1px solid #eef0f3;
+            padding: 18px 20px;
+        }
+
+        .filter-card .form-label {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: #6b7280;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .filter-card .form-control {
+            border-radius: 8px;
+            border: 1px solid #dfe3e8;
+        }
+
+        .filter-card .form-control:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+        }
+
+        .filter-actions {
+            display: flex;
+            align-items: flex-end;
+            gap: 8px;
+            height: 100%;
+            flex-wrap: wrap;
+        }
+
+        .filter-actions .btn {
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 13.5px;
+            height: 38px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* ---------- Table card ---------- */
+        .table-card {
+            background: #fff;
+            border-radius: 14px;
+            box-shadow: 0 3px 14px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+
+        .payout-table thead th {
+            background-color: #33556f !important;
+            color: #fff;
+            font-size: 12.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            border-color: #d9d9d9;
+        }
+
+        .payout-table tbody td, .payout-table tbody th {
+            font-size: 13.5px;
+            vertical-align: middle;
+        }
+
+        .payout-table tbody tr:hover {
+            background: #f9fbfd;
+        }
+
+        .doctor-group-row td, .doctor-group-row th {
+            background: #eef2f7 !important;
+            padding: 12px 14px !important;
+            border-top: 2px solid #d7dee6 !important;
+        }
+
+        .doctor-group-header {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px 14px;
+            text-align: left;
+        }
+
+        .doctor-avatar {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            color: #fff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .doctor-name {
+            font-size: 15px;
+            font-weight: 800;
+            color: #1e3a8a;
+        }
+
+        .doctor-meta-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-left: 44px;
+        }
+
+        .doctor-meta-pills.no-name {
+            margin-left: 0;
+        }
+
+        .meta-pill {
+            background: #fff;
+            border: 1px solid #dde3ea;
+            color: #374151;
+            font-size: 11.5px;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 20px;
+            white-space: nowrap;
+        }
+
+        .meta-pill strong {
+            color: #111827;
+        }
+
+        .row-index {
+            color: #9ca3af;
+            font-weight: 600;
+        }
+
+        .amount-cell {
+            font-weight: 700;
+            color: #16a34a;
+        }
+
+        .patient-link {
+            color: #2563eb;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .patient-link:hover {
+            text-decoration: underline;
+        }
+
+        .section-tag {
+            font-size: 11px;
+        }
+
+        .modal-content {
+            border-radius: 14px;
+            overflow: hidden;
+            border: none;
+        }
+
+        .modal-header {
+            background: #33556f;
+            color: #fff;
+        }
+
+        .modal-header .close {
+            color: #fff;
+            opacity: .85;
+        }
+
+        .modal-body table thead th {
+            background-color: #33556f !important;
+            color: #fff !important;
+            font-size: 12.5px;
+            text-transform: uppercase;
+        }
+
+        @media print {
+            .filter-card, .filter-actions, .card-header {
+                display: none !important;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .report-wrapper {
+                padding: 10px;
+            }
+
+            .doctor-meta-pills {
+                margin-left: 0;
+            }
+        }
+    </style>
 @endpush
 @section('main-content')
     @php
@@ -11,22 +211,22 @@
     <div class="row">
         <div class="card">
             <div class="card-header card_hearder_mimi">
-                <div class="card-title card_hearder_mimi_text"> {{ $title }}</div>
+                <div class="card-title card_hearder_mimi_text"><i class="fas fa-percentage mr-2"></i>{{ $title }}</div>
             </div>
             <div class="card-body p-0">
                 <div class="col-md-12 border-right">
                     <form method="POST" action="{{ $action }}">
                         @csrf
-                        <div class="whitebackground">
+                        <div class="filter-card">
 
                             @if (session('success'))
                                 <div class="alert alert-success">{{ session('success') }}</div>
                             @endif
 
-                            <div class="row ">
+                            <div class="row align-items-end">
                                 <div class="col-sm-2">
-                                    <div class="form-group">
-                                        <label class="date-format">Referral By </label>
+                                    <div class="form-group mb-0">
+                                        <label class="form-label"><i class="fas fa-user-md mr-1"></i>Referral By</label>
                                         <select name="referral[]" id="referral" class="form-control select2-show-search" multiple>
                                             <option value="">Select Referral</option>
                                             <option value="all" @if( !empty($request_data['referral']) && $request_data['referral'][0] == 'all' ) selected @endif >All</option>
@@ -49,8 +249,8 @@
                                     </div>
                                 </div>
                                 <div class="col-sm-3">
-                                    <div class="form-group">
-                                        <label class="date-format">From Date </label>
+                                    <div class="form-group mb-0">
+                                        <label class="form-label"><i class="fas fa-calendar-alt mr-1"></i>From Date</label>
                                         <input type="text" class="form-control datePickr"
                                             value="{{ dateFor(@$request_data['from_date']) }}" id="fromDate"
                                             name="from_date" placeholder="Choose From Date">
@@ -60,8 +260,8 @@
                                     </div>
                                 </div>
                                 <div class="col-sm-3">
-                                    <div class="form-group">
-                                        <label class="date-format">To Date </label>
+                                    <div class="form-group mb-0">
+                                        <label class="form-label"><i class="fas fa-calendar-alt mr-1"></i>To Date</label>
                                         <input type="text" class="form-control datePickr"
                                             value="{{ dateFor(@$request_data['to_date']) }}" id="toDate" name="to_date"
                                             placeholder="Choose To Date">
@@ -70,11 +270,11 @@
                                         @enderror
                                     </div>
                                 </div>
-                                <div class="col-sm-4 mt-5">
-                                    <div class="form-group d-flex pull-right">
-                                        <button type="submit" class="btn btn-primary px-3 mr-2"><i
+                                <div class="col-sm-4">
+                                    <div class="filter-actions">
+                                        <button type="submit" class="btn btn-primary px-3"><i
                                                 class="fas fa-search"></i> Search</button>
-                                        <a href="{{ $action }}" class="btn btn-warning px-3 mr-2"><i
+                                        <a href="{{ $action }}" class="btn btn-warning px-3"><i
                                                 class="fas fa-history"></i> Reset</a>
                                         {{--<a href="{{ route('reports.commission-report-export', ['format' => 'pdf']) }}"
                                            class="btn btn-danger px-3 mr-2" id="comPdfExport"
@@ -92,21 +292,20 @@
                 </div>
             </div>
             <!-- END GRAPHS SECTION -->
-            <div class="whitebackground">
-                <div class="card-body">
-                    {{-- <div class="table-responsive" id="table-responsive" style="max-height: 400px; overflow-y: auto; border: 1px solid #ccc;"> --}}
+            <div class="report-wrapper">
+                <div class="table-card">
                     <div class="table-responsive" id="table-responsive">
-                        <table class="table table-bordered text-nowrap"
+                        <table class="table table-bordered text-nowrap payout-table mb-0"
                             style="width:100%; border-collapse: separate; border-spacing: 0;">
-                            <thead style="background-color: #007bff; color: white;">
+                            <thead>
                                 <tr>
-                                    <th style="position: sticky; top: 0; background-color: #007bff; z-index: 2;">#</th>
-                                    <th style="position: sticky; top: 0; background-color: #007bff; z-index: 2;">Billing ID</th>
-                                    <th style="position: sticky; top: 0; background-color: #007bff; z-index: 2;">Date</th>
-                                    <th style="position: sticky; top: 0; background-color: #007bff; z-index: 2;">Patient</th>
-                                    <th style="position: sticky; top: 0; background-color: #007bff; z-index: 2;">Lab Amount</th>
-                                    <th style="position: sticky; top: 0; background-color: #007bff; z-index: 2;">Commission Amount</th>
-                                    <th style="position: sticky; top: 0; background-color: #007bff; z-index: 2;">Action</th>
+                                    <th style="position: sticky; top: 0; z-index: 2;">#</th>
+                                    <th style="position: sticky; top: 0; z-index: 2;">Billing ID</th>
+                                    <th style="position: sticky; top: 0; z-index: 2;">Date</th>
+                                    <th style="position: sticky; top: 0; z-index: 2;">Patient</th>
+                                    <th style="position: sticky; top: 0; z-index: 2;">Lab Amount</th>
+                                    <th style="position: sticky; top: 0; z-index: 2;">Commission Amount</th>
+                                    <th style="position: sticky; top: 0; z-index: 2;">Action</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -119,16 +318,13 @@
                                             $patientCount = $response->count();
                                         @endphp
 
-                                        <tr style="background-color: #d1cbcb;">
-                                            <th colspan="7" class="text-center">
-                                                {{-- <strong style="color: #0000ff;">{{ $_referral->name }}</strong><br> --}}
-                                                <small style="color: #080808;">
-                                                    <strong style="padding: 0 5px;">Total Patients:
-                                                            {{ $patientCount }}</strong> |
-                                                    <strong style="padding: 0 5px;">Date:
-                                                        {{ dateFor(@$request_data['from_date']) }} to
-                                                        {{ dateFor(@$request_data['to_date']) }}</strong>
-                                                </small>
+                                        <tr class="doctor-group-row">
+                                            <th colspan="7" class="text-left">
+                                                <div class="doctor-meta-pills no-name">
+                                                    <span class="meta-pill">Total Patients: <strong>{{ $patientCount }}</strong></span>
+                                                    <span class="meta-pill">Date: <strong>{{ dateFor(@$request_data['from_date']) }} to
+                                                        {{ dateFor(@$request_data['to_date']) }}</strong></span>
+                                                </div>
                                             </th>
                                         </tr>
 
@@ -138,10 +334,10 @@
                                             @endphp
                                             @foreach ($response as $charge)
                                                 <tr>
-                                                    <td>{{ $s++ }}</td>
+                                                    <td class="row-index">{{ $s++ }}</td>
                                                     <td>
-                                                        <a href="{{ route('bill.billing-details', [strtolower($charge->section), ed($charge->billing_id, true)]) }}">{{ $charge->uid }}</a>
-                                                        <span class="badge badge-gradient-success mt-2">{{ $charge->section }}</span>
+                                                        <a href="{{ route('bill.billing-details', [strtolower($charge->section), ed($charge->billing_id, true)]) }}" class="patient-link">{{ $charge->uid }}</a>
+                                                        <span class="badge badge-gradient-success section-tag mt-2">{{ $charge->section }}</span>
                                                     </td>
                                                     <td>{{ dateFor($charge->bill_date, true) }}</td>
                                                     <td>
@@ -160,7 +356,7 @@
                                                         ₹ {{ number_format($charge->total, 2) }}
                                                         @endif
                                                     </td>
-                                                    <td>
+                                                    <td class="amount-cell">
                                                         @if( !empty($charge->commission_total_amount) )
                                                             ₹ {{ number_format($charge->commission_total_amount, 2) }}
                                                         @endif
@@ -210,16 +406,17 @@
                                             $patientCount = $totalItems->count();
                                         @endphp
 
-                                        <tr style="background-color: #d1cbcb;">
-                                            <th colspan="7" class="text-center">
-                                                <strong style="color: #0000ff;">{{ $_referral->name }}</strong><br>
-                                                <small style="color: #080808;">
-                                                    <strong style="padding: 0 5px;">Total Patients:
-                                                            {{ $patientCount }}</strong> |
-                                                    <strong style="padding: 0 5px;">Date:
-                                                        {{ dateFor(@$request_data['from_date']) }} to
-                                                        {{ dateFor(@$request_data['to_date']) }}</strong>
-                                                </small>
+                                        <tr class="doctor-group-row">
+                                            <th colspan="7" class="text-left">
+                                                <div class="doctor-group-header">
+                                                    <span class="doctor-avatar"><i class="fas fa-user-md"></i></span>
+                                                    <span class="doctor-name">{{ $_referral->name }}</span>
+                                                </div>
+                                                <div class="doctor-meta-pills">
+                                                    <span class="meta-pill">Total Patients: <strong>{{ $patientCount }}</strong></span>
+                                                    <span class="meta-pill">Date: <strong>{{ dateFor(@$request_data['from_date']) }} to
+                                                        {{ dateFor(@$request_data['to_date']) }}</strong></span>
+                                                </div>
                                             </th>
                                         </tr>
 
@@ -229,10 +426,10 @@
                                             @endphp
                                             @foreach ($totalItems as $charge)
                                                 <tr>
-                                                    <td>{{ $s++ }}</td>
+                                                    <td class="row-index">{{ $s++ }}</td>
                                                     <td>
-                                                        <a href="{{ route('bill.billing-details', [strtolower($charge->section), ed($charge->billing_id, true)]) }}">{{ $charge->uid }}</a>
-                                                        <span class="badge badge-gradient-success mt-2">{{ $charge->section }}</span>
+                                                        <a href="{{ route('bill.billing-details', [strtolower($charge->section), ed($charge->billing_id, true)]) }}" class="patient-link">{{ $charge->uid }}</a>
+                                                        <span class="badge badge-gradient-success section-tag mt-2">{{ $charge->section }}</span>
                                                     </td>
                                                     <td>{{ dateFor($charge->bill_date, true) }}</td>
                                                     <td>
@@ -251,7 +448,7 @@
                                                         ₹ {{ number_format($charge->total, 2) }}
                                                         @endif
                                                     </td>
-                                                    <td>
+                                                    <td class="amount-cell">
                                                         @if( !empty($charge->commission_total_amount) )
                                                             ₹ {{ number_format($charge->commission_total_amount, 2) }}
                                                         @endif
@@ -317,12 +514,12 @@
                     <table class="table table-bordered text-nowrap" style="width:100%; border-collapse: separate; border-spacing: 1%;">
                         <thead>
                             <tr>
-                                <th class="text-center" style="background-color: #50ab57 !important;">#</th>
-                                <th class="text-center" style="background-color: #50ab57 !important;">Bill ID</th>
-                                <th class="text-center" style="background-color: #50ab57 !important;">Test Name</th>
-                                <th class="text-center" style="background-color: #50ab57 !important;">Test Amount</th>
-                                <th class="text-center" style="background-color: #50ab57 !important;">Commission(%)</th>
-                                <th class="text-center" style="background-color: #50ab57 !important;">Commission Amount</th>
+                                <th class="text-center">#</th>
+                                <th class="text-center">Bill ID</th>
+                                <th class="text-center">Test Name</th>
+                                <th class="text-center">Test Amount</th>
+                                <th class="text-center">Commission(%)</th>
+                                <th class="text-center">Commission Amount</th>
                             </tr>
                         </thead>
                         <tbody id="userTable">
