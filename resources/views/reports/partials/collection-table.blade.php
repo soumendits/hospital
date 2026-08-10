@@ -5,12 +5,86 @@
     $tableHeading = $branchTitle ?? $sectionTitle ?? null;
 @endphp
 
+<style>
+    .collection-table th,
+    .collection-table td {
+        padding: 10px 8px;
+        vertical-align: middle;
+    }
+
+    .collection-table tbody tr:hover td {
+        filter: brightness(0.96);
+    }
+
+    .collection-table thead th:first-child,
+    .collection-table tbody td:first-child {
+        position: sticky;
+        left: 0;
+        z-index: 2;
+        box-shadow: 2px 0 4px rgba(0, 0, 0, 0.12);
+    }
+
+    .collection-table thead th:first-child {
+        z-index: 3;
+    }
+
+    .collection-table tbody td:nth-child(2),
+    .collection-table tbody td:nth-child(5),
+    .collection-table tbody td:nth-child(8),
+    .collection-table tbody td:nth-child(11),
+    .collection-table tbody td:nth-child(14),
+    .collection-table tbody td:nth-child(17),
+    .collection-table tbody td:nth-child(20) {
+        border-left: 2px solid #cfd8dc;
+    }
+
+    .collection-table tbody td:nth-child(n+2):nth-child(-n+4) {
+        background-color: #eef6ff;
+    }
+
+    .collection-table tbody td:nth-child(n+5):nth-child(-n+7) {
+        background-color: #fff8e6;
+    }
+
+    .collection-table tbody td:nth-child(n+8):nth-child(-n+10) {
+        background-color: #eef6ff;
+    }
+
+    .collection-table tbody td:nth-child(n+11):nth-child(-n+13) {
+        background-color: #fff8e6;
+    }
+
+    .collection-table tbody td:nth-child(n+14):nth-child(-n+16) {
+        background-color: #eef6ff;
+    }
+
+    .collection-table tbody td:nth-child(n+17):nth-child(-n+19) {
+        background-color: #fff8e6;
+    }
+
+    .collection-table tbody tr.total-row td {
+        background-color: #9be986 !important;
+        border-top: 2px solid #4caf50;
+    }
+
+    .collection-table .val-cell {
+        text-align: center;
+        font-weight: 600;
+    }
+
+    .collection-table .text-loss {
+        text-align: center;
+        font-weight: 600;
+        color: #d32f2f;
+    }
+</style>
+
 @if (!empty($tableHeading))
     <h5 class="mb-3 text-uppercase text-secondary">{{ $tableHeading }}</h5>
 @endif
 
 <div class="table-responsive" id="{{ $tableId ?? 'table-responsive' }}">
-                        <table class="table table-bordered text-nowrap data-table">
+                        <table class="table table-bordered text-nowrap data-table collection-table">
                             <thead class="bg-primary text-white">
                                 <tr>
                                     <th scope="col" class="text-yellow text-center">
@@ -80,7 +154,7 @@
                                         <tr style="font-size: 16px">
 
                                             <!-- this is for user -->
-                                            <td style="background-color: #ffeaa2;">{{ $title == 'Collection' ? dateFor($key) : $key }}</td>
+                                            <td style="background-color: #ffeaa2; font-weight: 600;">{{ $title == 'Collection' ? dateFor($key) : $key }}</td>
 
                                             @php
                                                 $val = $item['payments']
@@ -89,7 +163,7 @@
                                                     ->sum('payment_amount');
                                                 $totals[1] += $val;
                                             @endphp
-                                            <td style="text-align: center;font-weight:600">{{ $val }}</td>
+                                            <td class="val-cell">{{ $val }}</td>
 
                                             @php
                                                 $val = $item['payments']
@@ -98,7 +172,7 @@
                                                     ->sum('payment_amount');
                                                 $totals[2] += $val;
                                             @endphp
-                                            <td style="text-align: center;font-weight:600">{{ $val }}</td>
+                                            <td class="val-cell">{{ $val }}</td>
 
                                             @php
                                                 $val = $item['payments']
@@ -106,7 +180,7 @@
                                                     ->sum('payment_amount');
                                                 $totals[3] += $val;
                                             @endphp
-                                            <td style="text-align: center;font-weight:600">
+                                            <td class="val-cell">
                                                 @if ($title == 'Collection')
                                                     {{ $val }}
                                                 @else
@@ -135,7 +209,7 @@
                                                     ->sum('payment_amount');
                                                 $totals[4] += $val;
                                             @endphp
-                                            <td style="text-align: center;font-weight:600">{{ $val }}</td>
+                                            <td class="val-cell">{{ $val }}</td>
 
                                             @php
                                                 $val = $item['payments']
@@ -144,7 +218,7 @@
                                                     ->sum('payment_amount');
                                                 $totals[5] += $val;
                                             @endphp
-                                            <td style="text-align: center;font-weight:600">{{ $val }}</td>
+                                            <td class="val-cell">{{ $val }}</td>
 
                                             @php
                                                 $val = $item['payments']
@@ -152,7 +226,7 @@
                                                     ->sum('payment_amount');
                                                 $totals[6] += $val;
                                             @endphp
-                                            <td style="text-align: center;font-weight:600">
+                                            <td class="val-cell">
                                                 @if ($title == 'Collection')
                                                     {{ $val }}
                                                 @else
@@ -181,7 +255,7 @@
                                                     ->sum('payment_amount');
                                                 $totals[7] += $val;
                                             @endphp
-                                            <td style="text-align: center;font-weight:600">{{ $val }}</td>
+                                            <td class="val-cell">{{ $val }}</td>
 
                                             @php
                                                 $val = $item['payments']
@@ -190,7 +264,7 @@
                                                     ->sum('payment_amount');
                                                 $totals[8] += $val;
                                             @endphp
-                                            <td style="text-align: center;font-weight:600">{{ $val }}</td>
+                                            <td class="val-cell">{{ $val }}</td>
 
                                             @php
                                                 $val = $item['payments']
@@ -198,7 +272,7 @@
                                                     ->sum('payment_amount');
                                                 $totals[9] += $val;
                                             @endphp
-                                            <td style="text-align: center;font-weight:600">
+                                            <td class="val-cell">
                                                 @if ($title == 'Collection')
                                                     {{ $val }}
                                                 @else
@@ -227,7 +301,7 @@
                                                     ->sum('payment_amount');
                                                 $totals[10] += $val;
                                             @endphp
-                                            <td style="text-align: center;font-weight:600">{{ $val }}</td>
+                                            <td class="val-cell">{{ $val }}</td>
 
                                             @php
                                                 $val = $item['payments']
@@ -236,7 +310,7 @@
                                                     ->sum('payment_amount');
                                                 $totals[11] += $val;
                                             @endphp
-                                            <td style="text-align: center;font-weight:600">{{ $val }}</td>
+                                            <td class="val-cell">{{ $val }}</td>
 
                                             @php
                                                 $val = $item['payments']
@@ -244,7 +318,7 @@
                                                     ->sum('payment_amount');
                                                 $totals[12] += $val;
                                             @endphp
-                                            <td style="text-align: center;font-weight:600">
+                                            <td class="val-cell">
                                                 @if ($title == 'Collection')
                                                     {{ $val }}
                                                 @else
@@ -273,7 +347,7 @@
                                                     ->sum('payment_amount');
                                                 $totals[13] += $val;
                                             @endphp
-                                            <td style="text-align: center;font-weight:600">{{ $val }}</td>
+                                            <td class="val-cell">{{ $val }}</td>
 
                                             @php
                                                 $val = $item['payments']
@@ -282,7 +356,7 @@
                                                     ->sum('payment_amount');
                                                 $totals[14] += $val;
                                             @endphp
-                                            <td style="text-align: center;font-weight:600">{{ $val }}</td>
+                                            <td class="val-cell">{{ $val }}</td>
 
                                             @php
                                                 $val = $item['payments']
@@ -290,7 +364,7 @@
                                                     ->sum('payment_amount');
                                                 $totals[15] += $val;
                                             @endphp
-                                            <td style="text-align: center;font-weight:600">
+                                            <td class="val-cell">
                                                 @if ($title == 'Collection')
                                                     {{ $val }}
                                                 @else
@@ -319,7 +393,7 @@
                                                     ->sum('payment_amount');
                                                 $totals[16] += $val;
                                             @endphp
-                                            <td style="text-align: center;font-weight:600">{{ $val }}</td>
+                                            <td class="val-cell">{{ $val }}</td>
 
                                             @php
                                                 $val = $item['payments']
@@ -328,7 +402,7 @@
                                                     ->sum('payment_amount');
                                                 $totals[17] += $val;
                                             @endphp
-                                            <td style="text-align: center;font-weight:600">{{ $val }}</td>
+                                            <td class="val-cell">{{ $val }}</td>
 
                                             @php
                                                 $val = $item['payments']
@@ -336,7 +410,7 @@
                                                     ->sum('payment_amount');
                                                 $totals[18] += $val;
                                             @endphp
-                                            <td style="text-align: center;font-weight:600">
+                                            <td class="val-cell">
                                                 @if ($title == 'Collection')
                                                     {{ $val }}
                                                 @else
@@ -364,7 +438,7 @@
                                                     ->sum('payment_amount');
                                                 $totals[19] += $val;
                                             @endphp
-                                            <td style="text-align: center;font-weight:600">
+                                            <td class="val-cell">
                                                 @if ($title == 'Collection')
                                                     <form method="POST"
                                                         action="{{ route('reports.cash-bank-collection-view') }}">
@@ -390,7 +464,7 @@
                                                 $val = $item['payment_refund'];
                                                 $totals[20] += $val;
                                             @endphp
-                                            <td style="text-align: center;font-weight:600; color: red">{{ $val }}</td>
+                                            <td class="text-loss">{{ $val }}</td>
 
                                             @php
                                                 $val = $item['payments']
@@ -398,7 +472,7 @@
                                                     ->sum('payment_amount');
                                                 $totals[21] += $val;
                                             @endphp
-                                            <td style="text-align: center;font-weight:600">
+                                            <td class="val-cell">
                                                 @if ($title == 'Collection')
                                                     <form method="POST"
                                                         action="{{ route('reports.cash-bank-collection-view') }}">
@@ -428,26 +502,26 @@
                                                 // $total_tds = ($val * $tds_amount) / 100;
                                                 $totals[22] += $val;
                                             @endphp
-                                            <td style="text-align: center;font-weight:600; color: red">{{ round($val) }}</td>
+                                            <td class="text-loss">{{ round($val) }}</td>
                                             @php
                                                 $val = ($item['payments']->sum('payment_amount') - $item['payment_refund']) + $val = $item['payments']
                                                     ->whereNotIn('payment_mode', ['Cash'])
                                                     ->sum('tds_amount');
                                                 $totals[23] += $val;
                                             @endphp
-                                            <td style="text-align: center;font-weight:600">{{ $val }}</td>
+                                            <td class="val-cell">{{ $val }}</td>
                                         </tr>
                                     @endforeach
 
-                                    <tr style="background-color: #9be986;font-size: 16px">
-                                        <td>Total</td>
+                                    <tr class="total-row" style="font-size: 16px">
+                                        <td class="font-weight-bold">Total</td>
                                         @for ($i = 1; $i <= 23; $i++)
-                                            <td style="text-align: center;font-weight:600">{{ round($totals[$i]) }}</td>
+                                            <td class="val-cell">{{ round($totals[$i]) }}</td>
                                         @endfor
                                     </tr>
                                 @else
-                                    <tr class="">
-                                        <th scope="col" class="text-center" colspan="24"> ** Data Not Found **</th>
+                                    <tr>
+                                        <th scope="col" class="text-center text-muted py-4" colspan="24"><i class="fas fa-info-circle mr-1"></i> No collection records found for the selected period</th>
                                     </tr>
                                 @endif
                             </tbody>
