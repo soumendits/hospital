@@ -223,7 +223,7 @@
                                     </div>
                                 @endif
                             </div>
-                            <div class="col-12 col-lg-7">
+                            <div class="col-12 col-lg-7" style="margin-top: 15px;">
                                 <div class="row">
                                     @if (array_sum($opdPie) > 0)
                                         <div class="col-6 col-md-4">
